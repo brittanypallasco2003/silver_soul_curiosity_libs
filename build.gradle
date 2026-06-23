@@ -1,26 +1,19 @@
 plugins {
 	id 'java'
-	id 'org.springframework.boot'
 	id 'io.spring.dependency-management'
 }
 
-group = 'com.silver_soul'
-version = '0.0.1-SNAPSHOT'
 description = 'libraries for silver soul curiosity system'
 
-java {
-	toolchain {
-		languageVersion = JavaLanguageVersion.of(21)
+dependencyManagement {
+	imports {
+		mavenBom "org.springframework.boot:spring-boot-dependencies:4.0.6"
 	}
-}
-
-repositories {
-	mavenCentral()
 }
 
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter'
-	developmentOnly 'org.springframework.boot:spring-boot-devtools'
+	implementation 'org.springframework.boot:spring-boot-devtools'
 	annotationProcessor 'org.projectlombok:lombok'
 	compileOnly 'org.projectlombok:lombok'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
